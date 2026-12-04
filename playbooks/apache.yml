@@ -1,0 +1,31 @@
+---
+- name: Configure Apache Web Server
+  hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Install Apache
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+    - name: Start and enable Apache
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+
+    - name: Create operations user
+      user:
+        name: opsadmin
+        state: present
+
+    - name: Deploy website template
+      template:
+        src: ../templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
